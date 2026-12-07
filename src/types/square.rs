@@ -6,7 +6,6 @@ use std::fmt::Write;
 pub struct Square(pub u8);
 
 impl Square {
-
     #[inline(always)]
     pub const fn file(self) -> u8 {
         self.0 & 7

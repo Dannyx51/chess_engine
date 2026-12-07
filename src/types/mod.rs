@@ -6,4 +6,4 @@ mod moves;
 pub use castling::*;
 pub use piece::*;
 pub use square::*;
-pub use moves::*;
+// pub use moves::*;

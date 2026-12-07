@@ -6,5 +6,9 @@ mod types;
 mod movegen;
 
 fn main() {
-    println!("Hello, world!");
+
+    println!("{:?}", movegen::knight_attacks(
+        types::Square::from_algebraic("e4").unwrap())
+    );
+
 }
