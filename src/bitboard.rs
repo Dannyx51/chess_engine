@@ -1,5 +1,5 @@
-
-use std::ops::{Not};
+use std::fmt;
+use std::ops::{Not, BitAnd, BitAndAssign, BitOr, BitOrAssign, BitXor, BitXorAssign};
 use crate::types::{Square};
 
 #[derive(Copy, Clone, PartialEq, Eq, Default)]
@@ -78,4 +78,34 @@ impl Not for BitBoard {
     type Output = Self;
     #[inline(always)]
     fn not(self) -> Self { Self(!self.0) }
+}
+
+impl BitAnd for BitBoard {
+    type Output = Self;
+    #[inline(always)]
+    fn bitand(self, rhs: Self) -> Self { Self(self.0 & rhs.0) }
+}
+impl BitAndAssign for BitBoard {
+    #[inline(always)]
+    fn bitand_assign(&mut self, rhs: Self) { self.0 &= rhs.0; }
+}
+
+impl BitOr for BitBoard {
+    type Output = Self;
+    #[inline(always)]
+    fn bitor(self, rhs: Self) -> Self { Self(self.0 | rhs.0) }
+}
+impl BitOrAssign for BitBoard {
+    #[inline(always)]
+    fn bitor_assign(&mut self, rhs: Self) { self.0 |= rhs.0; }
+}
+
+impl BitXor for BitBoard {
+    type Output = Self;
+    #[inline(always)]
+    fn bitxor(self, rhs: Self) -> Self { Self(self.0 ^ rhs.0) }
+}
+impl BitXorAssign for BitBoard {
+    #[inline(always)]
+    fn bitxor_assign(&mut self, rhs: Self) { self.0 ^= rhs.0; }
 }
