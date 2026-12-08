@@ -9,29 +9,22 @@ impl BitBoard {
     pub const EMPTY: Self = Self(0);
 
     #[inline(always)]
-    pub const fn from_square(sq: Square) -> Self {
-        Self(1u64 << sq.0)
-    }
+    pub const fn is_empty(self) -> bool { self.0 == 0 }
 
     #[inline(always)]
-    pub const fn set_bit(&mut self, sq: Square) {
-        self.0 |= 1u64 << sq.0;
-    }
+    pub const fn from_square(sq: Square) -> Self { Self(1u64 << sq.0) }
 
     #[inline(always)]
-    pub const fn pop_bit(&mut self, sq: Square) {
-        self.0 &= !(1u64 << sq.0)
-    }
+    pub const fn set_bit(&mut self, sq: Square) { self.0 |= 1u64 << sq.0; }
 
     #[inline(always)]
-    pub const fn get_bit(self, sq: Square) -> bool {
-        (self.0 & (1u64 << sq.0)) != 0
-    }
+    pub const fn pop_bit(&mut self, sq: Square) { self.0 &= !(1u64 << sq.0) }
 
     #[inline(always)]
-    pub const fn count(self) -> u8 {
-        self.0.count_ones() as u8
-    }
+    pub const fn get_bit(self, sq: Square) -> bool { (self.0 & (1u64 << sq.0)) != 0 }
+
+    #[inline(always)]
+    pub const fn count(self) -> u8 { self.0.count_ones() as u8 }
 
 }
 

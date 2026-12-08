@@ -1,5 +1,6 @@
 use std::fmt;
 use crate::bitboard::BitBoard;
+use crate::movegen::{bishop_attacks, king_attacks, knight_attacks, pawn_attacks, rook_attacks};
 use crate::types::{Color, PieceType, CastlingRights, Piece, Square};
 
 pub const DEFAULT_START_FEN: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -114,6 +115,7 @@ impl Board {
         Ok(board)
     }
 
+
     pub fn set_piece(&mut self, piece: Piece, sq: Square) {
         self.pieces[piece.color() as usize][piece.ptype() as usize].set_bit(sq);
         self.occupancies[piece.color() as usize].set_bit(sq);
@@ -129,6 +131,50 @@ impl Board {
         }
     }
 
+    pub fn get_piecebb(&self, color: Color, pt: PieceType) -> BitBoard {
+        self.pieces[color as usize][pt as usize]
+    }
+
+    pub fn get_mut_piecebb(&mut self, color: Color, pt: PieceType) -> &mut BitBoard {
+        &mut self.pieces[color as usize][pt as usize]
+    }
+
+
+    pub fn is_square_attacked(&self, sq: Square, color: Color) -> bool {
+        let blockers = self.occupancies[2];
+
+        if !(pawn_attacks(!color, sq) & self.get_piecebb(color, PieceType::Pawn)).is_empty() {
+            return true;
+        } 
+        if !(knight_attacks(sq) & self.get_piecebb(color, PieceType::Knight)).is_empty() {
+            return true;
+        }
+        if !(king_attacks(sq) & self.get_piecebb(color, PieceType::King)).is_empty() {
+            return true;
+        }
+
+        let diag = self.get_piecebb(color, PieceType::Bishop)
+            | self.get_piecebb(color, PieceType::Queen);
+        if !(bishop_attacks(sq, blockers) & diag).is_empty() {
+            return true;
+        }
+
+        let ortho = self.get_piecebb(color, PieceType::Rook)
+            | self.get_piecebb(color, PieceType::Queen);
+        if !(rook_attacks(sq, blockers) & ortho).is_empty() {
+            return true;
+        }
+
+        false
+    }
+
+    pub fn in_check(&self, color: Color) -> bool {
+        let king_sq = Square(self.get_piecebb(color, PieceType::King).0.trailing_zeros() as u8);
+        self.is_square_attacked(king_sq, !color)
+    }
+
+
+    
 }
 
 impl fmt::Display for Board {
