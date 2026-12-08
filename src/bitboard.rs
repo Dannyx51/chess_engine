@@ -63,8 +63,8 @@ impl fmt::Debug for BitBoard {
             }
             writeln!(f)?;
         }
-        writeln!(f, "\n   a b c d e f g h")?;
-        writeln!(f, "   Bitboard: 0x{:016x}", self.0)
+        writeln!(f, "  abcdefgh")?;
+        writeln!(f, "  Bitboard: 0x{:016x}", self.0)
     }
 }
 
